@@ -1,3 +1,7 @@
+# WikiGenGPT
+
+Generates fictional Wikipedia-style articles with GPT-4 and serves them on a local web server. Every link in an article points to another made-up topic, and clicking it generates that article, so you can browse an invented encyclopedia that grows as you read (2023).
+
 ## Usage
 
 To get started with WikiGenGPT and generate your fictional Wikipedia articles, follow these steps:
@@ -12,9 +16,9 @@ To get started with WikiGenGPT and generate your fictional Wikipedia articles, f
      ```
      cd WikiGenGPT
      ```
-   - Install the required dependencies:
+   - Install the one dependency. The script uses the pre-1.0 OpenAI API, so pin it:
      ```
-     pip3 install -r requirements.txt
+     pip3 install "openai<1.0"
      ```
    
 2. **API Key Configuration:**
@@ -23,16 +27,11 @@ To get started with WikiGenGPT and generate your fictional Wikipedia articles, f
    - Locate the line that says `openai.api_key = "YOUR_API_KEY"` and replace `YOUR_API_KEY` with your actual GPT-4 API key.
 
 3. **Generate Articles:**
-   - Run the script with the command:
+   - Run the script with a topic for the first article:
      ```
-     python3 wikigengpt.py
+     python3 wikigengpt.py "Fictional Concept"
      ```
-	or for custom concept
-     ```
-     python3 wikigengpt.py --user_concept "Fictional Concept"
-     ```
-   - When prompted, enter the subject or title for the fictional Wikipedia article you want to generate.
-   - The script will process your request and output a fictional Wikipedia-style article.
+   - The script writes the first article as an HTML file in the current folder, prints its address and serves it at `http://localhost:8080/`.
 
 4. **Navigation and Exploration:**
    - The generated article includes clickable hyperlinks. Click on these links to navigate to other related fictional articles.
